@@ -121,14 +121,14 @@ class Redis
     def increment_by_float(field, by=1.0)
       ret = redis.hincrbyfloat(key, field, by)
       unless ret.is_a? Array
-        ret.to_i
+        ret.to_f
       else
         nil
       end
     end
 
     def decrement_by_float(field, by=1.0)
-      incrbyfloat(field, -by)
+      increment_by_float(field, -by)
     end
 
     expiration_filter :[]=, :bulk_set, :update, :fill, :increment, :increment_by_float
