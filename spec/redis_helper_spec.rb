@@ -269,6 +269,15 @@ describe Redis::RedisHelper do
     end
 
     describe 'A hash set property' do
+      it 'decrements hash fields by floating point amounts' do
+        scores = Redis::HashSet.new("#{@obj.user_info.key}:scores")
+        scores.clear!
+
+        expect(scores.decrement_by_float('total', 0.25)).to eq -0.25
+        expect(scores.decrement_by_float('total')).to eq -1.25
+        expect(scores['total']).to eq '-1.25'
+      end
+
       it 'should handle hash sets' do
         @obj.user_info.clear!
 
